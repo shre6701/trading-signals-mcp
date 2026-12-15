@@ -4,16 +4,20 @@
   "description": "MCP server that turns Indian equity price data into trading signals, regime calls, position sizes and Telegram alerts. Designed to run next to Zerodha's Kite MCP.",
   "type": "module",
   "main": "src/index.js",
-  "bin": { "trading-signals-mcp": "src/index.js" },
+  "bin": {
+    "trading-signals-mcp": "src/index.js"
+  },
   "scripts": {
     "start": "node src/index.js",
     "test": "node --test"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
     "dotenv": "^16.4.0",
-    "zod": "^3.22.0"
+    "zod": "^4.6.7"
   }
 }
