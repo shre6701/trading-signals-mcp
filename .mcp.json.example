@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "kite": {
+      "type": "http",
+      "url": "https://mcp.kite.trade/mcp"
+    },
+    "trading-signals": {
+      "command": "node",
+      "args": ["src/index.js"]
+    }
+  }
+}
