@@ -54,6 +54,16 @@ test("adx: a steady uptrend reads as TRENDING with +DI above -DI", () => {
   assert.equal(r.signal, "TREND_BUY");
 });
 
+test("adx: stays on the 0-100 scale and is low when price has no direction", () => {
+  const up = ohlcv(line(60, 100, 1));
+  const trend = adxStrategy(up.highs, up.lows, up.closes);
+  assert.ok(trend.adx > 25 && trend.adx <= 100, `trend adx ${trend.adx}`);
+  const zigzag = ohlcv(Array.from({ length: 120 }, (_, i) => 100 + (i % 2)));
+  const range = adxStrategy(zigzag.highs, zigzag.lows, zigzag.closes);
+  assert.ok(range.adx < 20, `range adx ${range.adx}`);
+  assert.equal(range.regime, "RANGING");
+});
+
 test("multiScan ranks stocks with actionable signals first", () => {
   const quiet = { ticker: "QUIET", ...ohlcv(flat(250, 100)) };
   const loud = { ticker: "LOUD", ...ohlcv([...flat(249, 100), 104]) };

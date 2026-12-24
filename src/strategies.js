@@ -73,7 +73,8 @@ function computeADX(highs, lows, closes, period = 14) {
   }
 
   const adxArr = wilderSmooth(dx, period);
-  const adx = adxArr[adxArr.length - 1];
+  // wilderSmooth returns a running sum, so divide by the period to get the 0-100 average
+  const adx = adxArr.length ? adxArr[adxArr.length - 1] / period : null;
   return { adx: r2(adx), plusDI: r2(plusDI), minusDI: r2(minusDI) };
 }
 

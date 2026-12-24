@@ -9,7 +9,7 @@ It runs **next to [Zerodha's official Kite MCP](https://github.com/zerodha/kite-
 ## Why two servers
 
 - **Kite MCP owns the broker connection**: login (Zerodha 2FA), live prices, history, holdings. I didn't want my code anywhere near credentials or order placement.
-- **This server is pure computation.** Every signal is a plain function of the price arrays it is given. That makes it easy to test (17 tests, no network) and impossible for it to place a trade.
+- **This server is pure computation.** Every signal is a plain function of the price arrays it is given. That makes it easy to test (18 tests, no network) and impossible for it to place a trade.
 - **Claude is the glue.** It decides which tickers to fetch, passes the arrays across, and explains the results.
 
 ## Tools (11)
@@ -47,7 +47,7 @@ Each actionable signal adds 10 to a stock's priority score, ADX confirmation add
 git clone https://github.com/shre6701/trading-signals-mcp
 cd trading-signals-mcp
 npm install
-npm test                      # 17 tests, about a second
+npm test                      # 18 tests, about a second
 cp .mcp.json.example .mcp.json
 cp .env.example .env          # optional: Telegram bot token + chat id
 claude                        # then /mcp: both servers should be listed
@@ -57,7 +57,7 @@ claude                        # then /mcp: both servers should be listed
 
 ## Tests
 
-`npm test` runs 17 tests with Node's built-in runner:
+`npm test` runs 18 tests with Node's built-in runner:
 
 - **Signal maths** on fixed price series: crossovers fire on the right bar, z-scores and regimes classify known shapes correctly, scans rank stocks with signals first.
 - **Position sizing**, including the edge case below.
@@ -68,7 +68,8 @@ claude                        # then /mcp: both servers should be listed
 This started as `trading-mcp-server/` inside [quant_models](https://github.com/shre6701/quant_models). Moving it here I:
 
 - added the test suite;
-- moved position sizing into `src/sizing.js` and **fixed a bug**: with a tight stop, the old formula could size a position bigger than the capital (2% risk on 1L with a 0.5% stop asked for 4L of stock). Positions are now capped at the capital, and the result says when the cap applied.
+- moved position sizing into `src/sizing.js` and **fixed a bug**: with a tight stop, the old formula could size a position bigger than the capital (2% risk on 1L with a 0.5% stop asked for 4L of stock). Positions are now capped at the capital, and the result says when the cap applied;
+- **fixed the ADX value**: it was a running sum over 14 days instead of the average, so it could go far above 100 and almost every stock read as "TRENDING".
 
 ## Limits
 
