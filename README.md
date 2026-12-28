@@ -1,10 +1,30 @@
+<div align="center">
+
 # trading-signals-mcp
+
+**Trading signals for Indian stocks, inside a chat with Claude.**
+
+![Node.js 18+](https://img.shields.io/badge/Node.js-18+-339933?logo=nodedotjs&logoColor=white)
+![Claude MCP_server](https://img.shields.io/badge/Claude-MCP_server-D97757?logo=anthropic&logoColor=white)
+![18 tests passing](https://img.shields.io/badge/tests-18_passing-1f883d?logo=nodedotjs&logoColor=white)
+![MIT licence](https://img.shields.io/badge/licence-MIT-555555)
+
+[Tools](#tools-11) · [Setup](#setup-claude-code) · [Tests](#tests) · [Limits](#limits)
+
+![Claude Code asks Kite MCP for price history, passes the arrays to trading-signals MCP, gets signals back, and alerts go to Telegram.](docs/architecture.svg)
+
+</div>
 
 An MCP server that gives Claude a set of trading tools for Indian equities: a 6-strategy scanner, pairs z-scores, a market-regime check, risk-based position sizing and Telegram alerts.
 
 It runs **next to [Zerodha's official Kite MCP](https://github.com/zerodha/kite-mcp-server)**. Kite fetches the prices; this server does the maths. Claude moves the data between them, so one request like *"scan my watchlist and alert me on anything actionable"* uses both.
 
-![Claude Code asks Kite MCP for price history, passes the arrays to trading-signals MCP, gets signals back, and alerts go to Telegram.](docs/architecture.svg)
+| | |
+|---|---|
+| **Tools** | 11 |
+| **Can it place a trade?** | No. It only does maths on the prices it is given |
+| **Can it see my broker account?** | No. Zerodha's own server handles the login and prices |
+| **Is it a proven strategy?** | No. These are rules, not a tested trading system. Not financial advice |
 
 ## Why two servers
 
@@ -53,7 +73,7 @@ cp .env.example .env          # optional: Telegram bot token + chat id
 claude                        # then /mcp: both servers should be listed
 ```
 
-`.mcp.json` registers both servers. `.mcp.json` registers both servers. The first time Claude calls a Kite tool, Zerodha asks you to log in in the browser. Without Telegram set up, alerts are printed to the console instead. To scan offline, save Kite candles to `scan_input.json` and run `node run_scan.mjs`.
+`.mcp.json` registers both servers. The first time Claude calls a Kite tool, Zerodha asks you to log in in the browser. Without Telegram set up, alerts are printed to the console instead. To scan offline, save Kite candles to `scan_input.json` and run `node run_scan.mjs`.
 
 ## Tests
 
